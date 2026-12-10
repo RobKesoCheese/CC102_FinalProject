@@ -316,10 +316,10 @@ void readLine(const char prompt[], char buffer[], int maxLen) {
 
 int isValidStudentNumber(const char str[]) {
     int i;
-    if (strlen(str) != 7) {
+    if (strlen(str) != 9) {
         return 0;
     }
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < 9; i++) {
         if (!isdigit((unsigned char)str[i])) {
             return 0;
         }
@@ -355,9 +355,9 @@ void readValidatedStudentNumber(const char prompt[], char buffer[], int excludeI
     while (!valid) {
         readLine(prompt, buffer, MAX_ID_LEN);
         if (!isValidStudentNumber(buffer)) {
-            printError("Invalid student number. Enter exactly 7 numeric digits.");
+            printError("Invalid student number. Enter exactly 9 numeric digits.");
         } else if (findStudentByNumber(buffer, excludeIdx) != -1) {
-            printError("Student number already exists. Enter a unique 7-digit number.");
+            printError("Student number already exists. Enter a unique 9-digit number.");
         } else {
             valid = 1;
         }
